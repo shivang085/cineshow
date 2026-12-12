@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.DataClassRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -205,6 +206,18 @@ public class ShowRepository {
 
         return false;
     } 
+
+    public List<ShowRecord> getShowsByScreen(Integer screenId, LocalDate date){
+        String sql = """
+            SELECT s.`ShowID`, s.`ShowDate`, s.`ShowTime`, s.`TicketPrice`, s.`AvailableSeats`, s.`ShowStatus`, s.`ShowLanguage`, s.`ShowFormat`, s.`MovieID`, s.`ScreenID`
+            FROM `Show` s
+            WHERE s.ScreenID = ?
+            AND s.ShowDate = ?
+            ORDER BY s.ShowTime ASC
+        """;
+
+        return jdbcTemplate.query(sql, new DataClassRowMapper<>(ShowRecord.class), screenId, Date.valueOf(date));
+    }
 
 
 }

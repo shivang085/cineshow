@@ -2,8 +2,10 @@ package com.dbms.cineshow.repository;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.DataClassRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -41,5 +43,15 @@ public class ScreenRepository {
         }
         else throw new CreationFailedException("Screen creation failed.");
 
+    }
+
+    public List<ScreenRecord> getScreensByTheatre(Integer theatreId){
+        String sql = """
+            SELECT sc.`ScreenID`, sc.`ScreenName`, sc.`SeatingCapacity`, sc.`TheatreID` 
+            FROM `Screen` sc
+            WHERE sc.`TheatreID` = ?
+        """;
+
+        return jdbcTemplate.query(sql, new DataClassRowMapper<>(ScreenRecord.class) ,theatreId);
     }
 }

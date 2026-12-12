@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -67,5 +68,17 @@ public class ShowService {
         } catch (Exception e) {
             throw new CreationFailedException(e.getMessage());
         }
+    }
+
+    public List<ShowRecord> getShowsByScreen(Integer screenId, LocalDate date){
+        if(screenId == null){
+            throw new IllegalArgumentException("Screen ID cannot be null.");
+        }
+
+        if(date == null){
+            date = LocalDate.now();
+        }
+
+        return showRepository.getShowsByScreen(screenId, date);
     }
 }

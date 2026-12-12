@@ -33,4 +33,12 @@ public class ScreenService {
 
         return new CreateScreenRecord(createdScreen, seats);
     }
+
+    public List<ScreenRecord> getScreensByTheatre(Integer theatreId){
+        if(theatreId == null){
+            throw new IllegalArgumentException("Theatre Id cannot be null");
+        }
+        
+        return screenRepository.getScreensByTheatre(theatreId);
+    }
 }

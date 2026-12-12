@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
+import org.springframework.jdbc.core.DataClassRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -102,6 +103,35 @@ public class TheatreRepository {
             return t.withTheatreId(keyholder.getKey().intValue());
         }
         else throw new CreationFailedException("Theatre creation failed.");
+    }
+
+    public List<TheatreRecord> getAllTheatres(String city){
+        String sql = """
+            SELECT t.TheatreID, t.Name, t.ContactNo, t.BuildingName, t.Street, 
+            t.Area, t.City, t.State, t.PinCode 
+            FROM Theatre t
+        """;
+
+        if(city != null){
+            String additional = """
+                WHERE t.City = ?
+            """;
+            sql = sql + additional;
+
+            // System.out.println("Executed SQL : \n" + sql);
+
+            return jdbcTemplate.query(sql,
+                new DataClassRowMapper<>(TheatreRecord.class),
+                city
+            );
+        }
+        else {
+
+            return jdbcTemplate.query(sql,
+                new DataClassRowMapper<>(TheatreRecord.class)
+            );
+        }        
+
     }
 
 }

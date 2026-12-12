@@ -24,7 +24,6 @@ public class TheatreService {
         return theatreRepository.getTheatresByCity(city);
     }
 
-
     public Theatre getTheatreDetais(Integer theatreId) {
         
         return theatreRepository.getTheatreDetails(theatreId);
@@ -32,5 +31,13 @@ public class TheatreService {
 
     public TheatreRecord createTheatre(TheatreRecord t){
         return theatreRepository.save(t);
+    }
+
+    public List<TheatreRecord> getAllTheatres(String city){
+        if(city == null || city == ""){
+            city = null;
+        }
+
+        return theatreRepository.getAllTheatres(city);
     }
 }

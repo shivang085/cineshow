@@ -195,3 +195,8 @@ AND s.`MovieID` = m.`MovieID`
 ORDER BY s.`ShowDate` DESC, s.`ShowTime` DESC;
 
 
+SELECT * 
+FROM `Show` s
+WHERE s.ScreenID = 4
+AND s.showDate = "2026-12-03"
+ORDER BY s.ShowTime ASC;

@@ -11,6 +11,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import com.dbms.cineshow.jdbcModels.TheatreRecord;
 import com.dbms.cineshow.jpaModels.Admin;
 
 @Repository 
@@ -62,4 +63,5 @@ public class AdminRepository {
         return admin;
     }
 
+    // Admin Management Methods
 }
